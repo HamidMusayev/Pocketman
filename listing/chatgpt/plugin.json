@@ -43,7 +43,7 @@
           "Am I over budget anywhere?",
           "I paid 12.50 for lunch"
         ],
-        "brandColor": "#FCD535",
+        "brandColor": "#C99400",
         "brandColorDark": "#FCD535",
         "composerIcon": "./assets/icon.png",
         "composerIconDark": "./assets/icon-dark.png",
@@ -57,41 +57,31 @@
             {
               "description": "Monthly summary",
               "prompt": "How much did I spend this month?",
-              "tools_triggered": [
-                "get_summary"
-              ],
+              "tools_triggered": "get_summary",
               "expected_behavior": "Returns this month's income, expenses and balance from the demo account, in its currency."
             },
             {
               "description": "Add an expense",
               "prompt": "Add an expense: 12.50 for lunch today, category Dining.",
-              "tools_triggered": [
-                "add_transaction"
-              ],
+              "tools_triggered": "add_transaction",
               "expected_behavior": "Records a 12.50 Dining expense dated today on the default account and confirms it with the new transaction's details."
             },
             {
               "description": "Budget check",
               "prompt": "Am I over budget in any category this month?",
-              "tools_triggered": [
-                "get_budget_status"
-              ],
+              "tools_triggered": "get_budget_status",
               "expected_behavior": "Lists the budgeted categories with spent, budget and percent used, and names any category at or over 100%."
             },
             {
               "description": "Month-end forecast",
               "prompt": "What will my balance be at the end of this month?",
-              "tools_triggered": [
-                "get_forecast"
-              ],
+              "tools_triggered": "get_forecast",
               "expected_behavior": "Gives today's balance, the planned income and expenses still due this month, and the expected month-end balance."
             },
             {
               "description": "Search transactions",
               "prompt": "Show my last five grocery purchases.",
-              "tools_triggered": [
-                "search_transactions"
-              ],
+              "tools_triggered": "search_transactions",
               "expected_behavior": "Lists the five most recent transactions matching groceries (description or Food category) with date, amount and account."
             }
           ],
@@ -113,7 +103,6 @@
             }
           ]
         },
-        "demo_recording_url": "REPLACE_WITH_VIDEO_URL",
         "commerce": false,
         "commerce_description": ""
       },
