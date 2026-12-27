@@ -23,7 +23,7 @@ export function AiAssistants() {
       <AuthCardHeader />
       <h1>Use Pocketman from your AI assistant</h1>
       <p className="ai-page-lead">
-        Connect Claude, ChatGPT, Cursor or any app that supports MCP, then add expenses and check your
+        Connect Claude, ChatGPT, Gemini, Cursor or any app that supports MCP, then add expenses and check your
         budget from a chat. You sign in to Pocketman and choose whether the assistant can only look or
         also make changes. You can disconnect it any time in Settings.
       </p>

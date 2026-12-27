@@ -78,7 +78,7 @@ export function AuthLayout({ children }: { children: ReactNode }) {
             <IntroVideo />
             <FeatureList />
             <Link to="/ai" className="auth-features-btn auth-ai-btn">
-              <SparkIcon /> Works with Claude, ChatGPT &amp; other AI apps
+              <SparkIcon /> Works with Claude, ChatGPT, Gemini &amp; more
             </Link>
           </div>
           <ul className="auth-points">
