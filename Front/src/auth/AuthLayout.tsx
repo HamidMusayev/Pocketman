@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import { Link } from 'react-router-dom'
 import { AuthCardHeader } from './AuthCardHeader'
 import { FeatureList } from './FeatureList'
 import { IntroVideo } from './IntroVideo'
@@ -21,6 +22,12 @@ const EyeOffIcon = () => (
     <path d="M3 3l18 18" />
     <path d="M10.6 5.1A9.7 9.7 0 0 1 12 5c5 0 8.5 4.5 9.5 7a12 12 0 0 1-2.6 3.7M6.4 6.4A12.4 12.4 0 0 0 2.5 12c1 2.5 4.5 7 9.5 7 1.6 0 3-.4 4.3-1.1" />
     <path d="M9.9 9.9a3 3 0 0 0 4.2 4.2" />
+  </svg>
+)
+
+const SparkIcon = () => (
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6" />
   </svg>
 )
 
@@ -70,6 +77,9 @@ export function AuthLayout({ children }: { children: ReactNode }) {
           <div className="auth-hero-actions">
             <IntroVideo />
             <FeatureList />
+            <Link to="/ai" className="auth-features-btn auth-ai-btn">
+              <SparkIcon /> Works with Claude, ChatGPT &amp; other AI apps
+            </Link>
           </div>
           <ul className="auth-points">
             {POINTS.map((p) => (

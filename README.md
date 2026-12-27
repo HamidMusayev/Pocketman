@@ -65,6 +65,14 @@ all-time cumulative-balance line.
 - **Accounts** — net worth and every account's balance, with an optional **starting
   balance** for money that was there before Pocketman; add, rename or remove in one form.
   **Savings goals** with progress and how much to put aside per month to hit the date.
+- **AI assistants (MCP)** — connect Claude, ChatGPT, Cursor, VS Code, Claude Code or any
+  other MCP app to `https://<your-pocketman>/mcp` and ask "how much did I spend on food
+  this month?" or "I paid 12.50 for lunch". Apps sign in with OAuth (you see who is
+  asking, where you'll be sent back, and choose view-only or full access); apps that
+  can't do OAuth use a **personal token** from Settings. **Settings → AI assistants**
+  has a copy-the-address box, step-by-step instructions and one-click buttons per app,
+  and lists connected apps with a Disconnect button. The public page `/ai`, linked from
+  the sign-in screen, explains it to new users. See "AI assistants (MCP)" below.
 - **Installable (PWA)** — "Add to Home Screen" on a phone opens it like an app.
 - **Settings** — theme (dark, light, or match the device), accent color, currency
   symbol, show-cents toggle, **CSV export & import** (per-row error reporting on
@@ -93,6 +101,25 @@ through the host firewall. See
 [`Setup/README.md`](Setup/README.md#access-from-other-devices-on-your-network) for
 that, plus configuration, how to update a running stack, local dev (hot reload),
 and how to run the tests.
+
+## AI assistants (MCP)
+
+Pocketman runs an [MCP](https://modelcontextprotocol.io) server at `/mcp` (Streamable
+HTTP, stateless) with 18 tools: summaries, transaction search, category breakdown,
+budget status, accounts, categories, tags, goals, planned items, forecast and the monthly
+report, plus adding/editing/deleting transactions, transfers, confirming or postponing
+planned items and adding to goals. Tools that change data are only listed for tokens
+with write access, and every tool runs the same code and ownership checks as the app.
+
+Sign-in is OAuth 2.1 (authorization code + PKCE S256, refresh-token rotation) with
+dynamic client registration and client ID metadata documents, as MCP clients expect:
+`/.well-known/oauth-protected-resource`, `/.well-known/oauth-authorization-server`,
+`/oauth/authorize` (consent page in the app), `/api/oauth/token`, `/api/oauth/register`,
+`/api/oauth/revoke`. Tokens are stored hashed. OAuth connections end when you change your
+password or "sign out everywhere"; personal tokens last until revoked or expired (90 days).
+
+Optional backend settings: `PUBLIC_URL` (e.g. `https://pocketman.example.com`, if the
+address worked out from the request is wrong) and `MCP_ENABLED=false` to turn it off.
 
 ## Layout
 
