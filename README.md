@@ -121,6 +121,18 @@ password or "sign out everywhere"; personal tokens last until revoked or expired
 Optional backend settings: `PUBLIC_URL` (e.g. `https://pocketman.example.com`, if the
 address worked out from the request is wrong) and `MCP_ENABLED=false` to turn it off.
 
+### Directory listings
+
+[`listing/`](listing) has everything for the Claude and ChatGPT app directories and the
+MCP registries: texts, icons, the ChatGPT package, [`server.json`](server.json), the
+announcement and a demo-video script. To support them the app has public
+`/privacy` and `/terms` pages, **Settings → Security → Delete account**, a static
+server card at `/.well-known/mcp/server-card.json`, OpenAI's domain check at
+`/.well-known/openai-apps-challenge` (set `OPENAI_APPS_CHALLENGE`), optional
+`CONTACT_EMAIL` and `SUPPORT_URL` for the legal pages, and
+`python -m app.demo_account --username reviewer --password '…'` to make a reviewer
+account full of sample data.
+
 ## Layout
 
 | Folder | What |

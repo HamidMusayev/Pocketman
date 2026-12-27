@@ -1,15 +1,17 @@
 from fastapi import APIRouter, Depends, HTTPException, Request, status
+from sqlalchemy import delete, select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from app.config import settings
-from app.database import get_db
+from app.database import Base, get_db
 from app.models.settings import Settings as SettingsModel
 from app.models.user import User
 from app.ratelimit import client_ip, limiter
 from app.schemas.auth import (
     ChangePasswordRequest,
     ChangeUsernameRequest,
+    DeleteAccountRequest,
     LoginRequest,
     MeResponse,
     RegisterRequest,
@@ -145,3 +147,30 @@ def logout_all(user: User = Depends(get_current_user), db: Session = Depends(get
     db.commit()
     db.refresh(user)
     return _token_response(user)
+
+
+@router.post("/delete-account", status_code=status.HTTP_204_NO_CONTENT)
+def delete_account(
+    body: DeleteAccountRequest,
+    user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+) -> None:
+    """Delete the signed-in user and every row that belongs to them, for good.
+
+    Covers all financial data, settings, personal tokens and OAuth grants for AI
+    assistants. Asks for the password again so a stolen session can't do it.
+    """
+    _check_current_password(user, body.password)
+    uid = user.id
+    tables = Base.metadata.tables
+    # tags on this user's transactions (the link table has no user_id of its own)
+    links = tables.get("transaction_tags")
+    if links is not None:
+        own = select(tables["transactions"].c.id).where(tables["transactions"].c.user_id == uid)
+        db.execute(delete(links).where(links.c.transaction_id.in_(own)))
+    # children before parents, so it works whether or not SQLite enforces foreign keys
+    for table in reversed(Base.metadata.sorted_tables):
+        if table.name != "users" and "user_id" in table.c:
+            db.execute(delete(table).where(table.c.user_id == uid))
+    db.delete(user)
+    db.commit()

@@ -57,3 +57,7 @@ class ChangeUsernameRequest(BaseModel):
     @classmethod
     def _username(cls, v: str) -> str:
         return validate_username(v)
+
+
+class DeleteAccountRequest(BaseModel):
+    password: str = Field(min_length=1, max_length=256)

@@ -41,3 +41,8 @@ export async function logoutAll(): Promise<AuthResponse> {
   const res = await apiClient.post('/auth/logout-all')
   return res.data
 }
+
+/** Deletes the signed-in account and all of its data for good. */
+export async function deleteAccount(password: string): Promise<void> {
+  await apiClient.post('/auth/delete-account', { password })
+}

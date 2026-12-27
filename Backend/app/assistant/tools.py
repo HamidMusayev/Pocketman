@@ -373,7 +373,7 @@ def add_transaction(
         return _json({"planned": False, "transaction": txn})
 
 
-@write_tool("Add transfer between accounts")
+@write_tool("Record a transfer between own accounts")
 def add_transfer(
     ctx: Context,
     amount: Annotated[float, Field(gt=0)],

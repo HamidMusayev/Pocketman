@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from 'react'
-import { changePassword, changeUsername, logoutAll } from '../api/auth'
+import { changePassword, changeUsername, deleteAccount, logoutAll } from '../api/auth'
 import { apiErrorMessage } from '../api/client'
 import { useAuth } from '../auth/AuthContext'
 import { passwordError, usernameError } from '../auth/validation'
@@ -32,6 +32,11 @@ export function AccountSecurity() {
   const [pwLoading, setPwLoading] = useState(false)
 
   const [allStatus, setAllStatus] = useState<Status>(null)
+
+  const [delPassword, setDelPassword] = useState('')
+  const [delConfirm, setDelConfirm] = useState('')
+  const [delStatus, setDelStatus] = useState<Status>(null)
+  const [delLoading, setDelLoading] = useState(false)
 
   async function onChangeUsername(e: FormEvent) {
     e.preventDefault()
@@ -85,8 +90,24 @@ export function AccountSecurity() {
     }
   }
 
-  const [open, setOpen] = useState<'username' | 'password' | null>(null)
-  const toggle = (k: 'username' | 'password') => setOpen((cur) => (cur === k ? null : k))
+  async function onDeleteAccount(e: FormEvent) {
+    e.preventDefault()
+    if (delConfirm.trim().toUpperCase() !== 'DELETE')
+      return setDelStatus({ kind: 'error', text: 'Type DELETE to confirm.' })
+    if (!delPassword) return setDelStatus({ kind: 'error', text: 'Enter your password to confirm.' })
+    setDelLoading(true)
+    setDelStatus(null)
+    try {
+      await deleteAccount(delPassword)
+      logout()
+    } catch (er) {
+      setDelStatus({ kind: 'error', text: apiErrorMessage(er, 'Could not delete the account.') })
+      setDelLoading(false)
+    }
+  }
+
+  const [open, setOpen] = useState<'username' | 'password' | 'delete' | null>(null)
+  const toggle = (k: 'username' | 'password' | 'delete') => setOpen((cur) => (cur === k ? null : k))
 
   return (
     <>
@@ -193,6 +214,47 @@ export function AccountSecurity() {
           <div className="set-row-note">
             <StatusLine status={allStatus} />
           </div>
+        )}
+      </section>
+
+      <section className="set-group">
+        <button className="set-row set-row-btn" onClick={() => toggle('delete')} aria-expanded={open === 'delete'}>
+          <span>
+            <span className="set-row-label set-row-label-danger">Delete account</span>
+            <span className="set-row-hint">Removes your account and all its data for good</span>
+          </span>
+          <Chevron open={open === 'delete'} />
+        </button>
+        {open === 'delete' && (
+          <form onSubmit={onDeleteAccount} className="set-row-form" noValidate>
+            <p className="set-row-hint">
+              Every transaction, account, budget, goal and AI assistant connection is deleted and can't be
+              brought back. Export a CSV first if you want a copy.
+            </p>
+            <input
+              className="settings-input"
+              placeholder="Type DELETE"
+              aria-label="Type DELETE to confirm"
+              value={delConfirm}
+              onChange={(e) => setDelConfirm(e.target.value)}
+              autoCapitalize="characters"
+              spellCheck={false}
+              autoFocus
+            />
+            <input
+              className="settings-input"
+              type="password"
+              placeholder="Password"
+              aria-label="Password"
+              value={delPassword}
+              onChange={(e) => setDelPassword(e.target.value)}
+              autoComplete="current-password"
+            />
+            <StatusLine status={delStatus} />
+            <button className="settings-submit settings-submit-danger" type="submit" disabled={delLoading}>
+              {delLoading ? 'Deleting…' : 'Delete my account'}
+            </button>
+          </form>
         )}
       </section>
 

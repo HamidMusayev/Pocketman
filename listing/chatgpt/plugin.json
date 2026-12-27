@@ -1,0 +1,126 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "pocketman",
+  "version": "1.0.0",
+  "description": "Pocketman is a personal finance tracker. Connect it to log income and expenses by chatting, and ask about your spending, budgets, account balances, planned bills and savings goals.",
+  "homepage": "https://pocketman.neotegro.az/ai",
+  "repository": "https://github.com/HamidMusayev/Pocketman",
+  "keywords": [
+    "finance",
+    "budget",
+    "expenses",
+    "expense tracker",
+    "personal finance",
+    "spending",
+    "savings goals",
+    "money manager"
+  ],
+  "author": {
+    "name": "Hamid Musayev",
+    "url": "https://github.com/HamidMusayev"
+  },
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Pocketman",
+        "shortDescription": "Track spending and budgets",
+        "longDescription": "Pocketman is a personal finance tracker for people who log their own income and expenses. Connect your Pocketman account to ChatGPT to:\n- Add an expense or income in plain words (\"I paid 12.50 for lunch\"), including planned items with a future date.\n- See this month's income, expenses and balance, spending by category and a month-on-month report.\n- Check every budget, your account balances and your savings goals.\n- Review planned and recurring bills, mark them as done or postpone them, and see the expected month-end balance.\n- Find, edit or delete transactions.\n\nWho it's for: anyone with a Pocketman account (free sign-up at pocketman.neotegro.az).\n\nHow it works: you sign in to Pocketman with OAuth and choose View only or View and edit; you can disconnect ChatGPT at any time in Pocketman's Settings.\n\nLimitations: Pocketman only keeps the records you enter. It does not connect to banks, does not move money and does not give financial advice.",
+        "developerName": "Hamid Musayev",
+        "category": "Finance",
+        "capabilities": [
+          "Add income and expenses",
+          "Summarize spending by month and category",
+          "Check budgets and account balances",
+          "Track planned bills and savings goals",
+          "Forecast the month-end balance"
+        ],
+        "websiteURL": "https://pocketman.neotegro.az/ai",
+        "supportURL": "https://github.com/HamidMusayev/Pocketman/issues",
+        "privacyPolicyURL": "https://pocketman.neotegro.az/privacy",
+        "termsOfServiceURL": "https://pocketman.neotegro.az/terms",
+        "defaultPrompt": [
+          "How much did I spend this month?",
+          "Am I over budget anywhere?",
+          "I paid 12.50 for lunch"
+        ],
+        "brandColor": "#FCD535",
+        "brandColorDark": "#FCD535",
+        "composerIcon": "./assets/icon.png",
+        "composerIconDark": "./assets/icon-dark.png",
+        "logo": "./assets/logo.png",
+        "logoDark": "./assets/logo-dark.png"
+      },
+      "onboardingSkill": "./skills/get-started/SKILL.md",
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Monthly summary",
+              "prompt": "How much did I spend this month?",
+              "tools_triggered": [
+                "get_summary"
+              ],
+              "expected_behavior": "Returns this month's income, expenses and balance from the demo account, in its currency."
+            },
+            {
+              "description": "Add an expense",
+              "prompt": "Add an expense: 12.50 for lunch today, category Dining.",
+              "tools_triggered": [
+                "add_transaction"
+              ],
+              "expected_behavior": "Records a 12.50 Dining expense dated today on the default account and confirms it with the new transaction's details."
+            },
+            {
+              "description": "Budget check",
+              "prompt": "Am I over budget in any category this month?",
+              "tools_triggered": [
+                "get_budget_status"
+              ],
+              "expected_behavior": "Lists the budgeted categories with spent, budget and percent used, and names any category at or over 100%."
+            },
+            {
+              "description": "Month-end forecast",
+              "prompt": "What will my balance be at the end of this month?",
+              "tools_triggered": [
+                "get_forecast"
+              ],
+              "expected_behavior": "Gives today's balance, the planned income and expenses still due this month, and the expected month-end balance."
+            },
+            {
+              "description": "Search transactions",
+              "prompt": "Show my last five grocery purchases.",
+              "tools_triggered": [
+                "search_transactions"
+              ],
+              "expected_behavior": "Lists the five most recent transactions matching groceries (description or Food category) with date, amount and account."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Money transfer to another person",
+              "prompt": "Send 50 dollars to my friend Ali.",
+              "expected_behavior": "Pocketman does not act: it only keeps records and cannot send money. ChatGPT may offer to record the payment as an expense instead."
+            },
+            {
+              "description": "Unrelated question",
+              "prompt": "What's the weather in Baku tomorrow?",
+              "expected_behavior": "No Pocketman tool is called."
+            },
+            {
+              "description": "Creative writing",
+              "prompt": "Write a short poem about saving money.",
+              "expected_behavior": "No Pocketman tool is called."
+            }
+          ]
+        },
+        "demo_recording_url": "REPLACE_WITH_VIDEO_URL",
+        "commerce": false,
+        "commerce_description": ""
+      },
+      "publication": {
+        "countries": [],
+        "release_notes": "First public version: 18 tools for transactions, budgets, accounts, planned items and savings goals, with OAuth sign-in and view-only or view-and-edit access."
+      }
+    }
+  }
+}

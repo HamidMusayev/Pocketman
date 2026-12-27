@@ -1,0 +1,18 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.HamidMusayev/pocketman",
+  "title": "Pocketman",
+  "description": "Personal finance tracker: log expenses, check budgets, balances, planned bills and savings goals.",
+  "version": "1.0.0",
+  "websiteUrl": "https://pocketman.neotegro.az/ai",
+  "repository": {
+    "url": "https://github.com/HamidMusayev/Pocketman",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://pocketman.neotegro.az/mcp"
+    }
+  ]
+}
