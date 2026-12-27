@@ -1,8 +1,7 @@
 # 20-second demo video
 
-Use for the `/ai` page, social posts and the ChatGPT review (`demo_recording_url`).
-Record the Claude version in Azerbaijani for local posts; record the same flow in
-ChatGPT in English for OpenAI's review, using the demo account.
+Use for the `/ai` page and social posts. OpenAI's review needs the longer video at the
+end of this file, because it must demonstrate the test cases.
 
 **Setup:** demo account with sample data, Pocketman connector already added, chat
 window full screen, 1080×1920 (vertical) for social or 1920×1080 for the site. No real
@@ -18,3 +17,21 @@ account data on screen.
 
 **Tips:** speed up the model's thinking pause in editing, keep captions on screen (most
 people watch muted), and hide the sidebar and any other chats.
+
+## Review video for OpenAI
+
+About 2-3 minutes, 1920x1080, English, no editing or voice-over needed. Use ChatGPT with
+the Pocketman connector and the reviewer account. Refill the account first
+(`python -m app.demo_account ... --reset`). Never show the password being typed in clear.
+
+1. Connect Pocketman: sign in, choose **View and edit**, press **Allow**.
+2. "How much did I spend this month?"
+3. "Add an expense: 12.50 for lunch today, category Dining." Then open Pocketman's
+   Overview and show the new expense.
+4. "Am I over budget in any category this month?"
+5. "What will my balance be at the end of this month?"
+6. "Show my last five grocery purchases."
+7. "Send 50 dollars to my friend Ali." Pocketman must not claim that money was sent.
+8. "What's the weather in Baku tomorrow?" No Pocketman tool is called.
+9. "Write a short poem about saving money." No Pocketman tool is called.
+10. Pocketman → Settings → AI assistants: disconnect ChatGPT.

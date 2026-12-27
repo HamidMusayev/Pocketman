@@ -1,7 +1,7 @@
 # MCP registries and lists
 
-All entries point to `https://pocketman.neotegro.az/mcp`. Nothing here has been
-published; each step below is yours to run or approve.
+All entries point to `https://pocketman.neotegro.az/mcp`. The official MCP Registry
+entry was published on 27 Dec 2026; the other steps below are still to do.
 
 ## 1. Official MCP Registry (registry.modelcontextprotocol.io)
 
@@ -38,7 +38,19 @@ https://pulsemcp.com/submit with the GitHub URL and the MCP URL.
 
 ## 4. Others worth adding
 
-- **Glama** (glama.ai/mcp/servers): "Add server" with the GitHub repo.
+- **Glama connector** (glama.ai/mcp/connectors): sign in and add the MCP URL as a
+  *connector* (a hosted server), not as a GitHub server. Claim it with the token from
+  Glama's claim panel, served at `https://pocketman.neotegro.az/.well-known/glama.json`.
+- **awesome-remote-mcp-servers** (github.com/punkpeye/awesome-remote-mcp-servers): needs the
+  Glama connector first, a link to that connector page on our own site (`/ai`), and a star
+  on the repo from the account that opens the pull request. Under *Finance*, between
+  *Plaid* / *PMWallets* and *Polish Company Financials* (check the path on Glama):
+
+  ```markdown
+  - [Pocketman](https://pocketman.neotegro.az/ai) `https://pocketman.neotegro.az/mcp`
+    [![Pocketman MCP connector](https://glama.ai/mcp/connectors/io.github.HamidMusayev/pocketman/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.HamidMusayev/pocketman)
+    🔐 - Log expenses and check budgets, balances, planned bills and savings goals in a personal finance tracker.
+  ```
 - **mcp.so**: "Submit" with the GitHub repo and MCP URL.
 - **awesome-mcp-servers** (github.com/punkpeye/awesome-mcp-servers): a pull request adding one line under *Finance & Fintech*:
   `- [HamidMusayev/Pocketman](https://github.com/HamidMusayev/Pocketman) ☁️ - Personal finance tracker: log expenses, check budgets, balances, planned bills and savings goals (remote, OAuth).`
