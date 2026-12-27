@@ -5,6 +5,7 @@ in app directories and registries, and to tell existing users about it.
 
 | File | What it is |
 | --- | --- |
+| `STATUS.md` | What is done and what is left; start here |
 | `claude-directory.md` | Claude Connectors Directory: requirement check and every portal field |
 | `chatgpt.md`, `chatgpt/` | ChatGPT plugin directory: steps, and the ZIP package contents |
 | `../server.json` | Official MCP Registry entry |
