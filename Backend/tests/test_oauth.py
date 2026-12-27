@@ -411,3 +411,13 @@ def test_metadata_documents_are_never_fetched_from_private_addresses(url):
 
     with pytest.raises(ClientError):
         fetch_metadata_document(url)
+
+
+def test_gemini_cli_style_localhost_redirect(client, register):
+    """Gemini CLI registers http://localhost:<port>/oauth/callback and may pick another port later."""
+    user = register()
+    reg = register_client(client, redirect_uris=["http://localhost:41234/oauth/callback"])
+    verifier, challenge = pkce_pair()
+    redirect = "http://localhost:50111/oauth/callback"
+    code = code_from(authorize(client, user["headers"], reg["client_id"], challenge, redirect_uri=redirect))
+    assert exchange(client, reg["client_id"], code, verifier, redirect_uri=redirect).status_code == 200

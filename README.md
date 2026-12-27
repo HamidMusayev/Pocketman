@@ -65,8 +65,8 @@ all-time cumulative-balance line.
 - **Accounts** — net worth and every account's balance, with an optional **starting
   balance** for money that was there before Pocketman; add, rename or remove in one form.
   **Savings goals** with progress and how much to put aside per month to hit the date.
-- **AI assistants (MCP)** — connect Claude, ChatGPT, Cursor, VS Code, Claude Code or any
-  other MCP app to `https://<your-pocketman>/mcp` and ask "how much did I spend on food
+- **AI assistants (MCP)** — connect Claude, ChatGPT, Gemini (web app and CLI), Cursor, VS Code,
+  Claude Code or any other MCP app to `https://<your-pocketman>/mcp` and ask "how much did I spend on food
   this month?" or "I paid 12.50 for lunch". Apps sign in with OAuth (you see who is
   asking, where you'll be sent back, and choose view-only or full access); apps that
   can't do OAuth use a **personal token** from Settings. **Settings → AI assistants**

@@ -28,6 +28,10 @@ export function claudeCodeCommand(mcpUrl: string): string {
   return `claude mcp add --transport http ${MCP_SERVER_NAME} ${mcpUrl}`
 }
 
+export function geminiCliCommand(mcpUrl: string): string {
+  return `gemini mcp add --transport http ${MCP_SERVER_NAME} ${mcpUrl}`
+}
+
 export function vscodeCommand(mcpUrl: string): string {
   return `code --add-mcp '${JSON.stringify({ name: MCP_SERVER_NAME, type: 'http', url: mcpUrl })}'`
 }
@@ -39,7 +43,7 @@ export function genericJsonConfig(mcpUrl: string, token?: string): string {
   return JSON.stringify({ mcpServers: { [MCP_SERVER_NAME]: server } }, null, 2)
 }
 
-export type AiClientId = 'claude' | 'chatgpt' | 'claude-code' | 'cursor' | 'vscode' | 'other'
+export type AiClientId = 'claude' | 'chatgpt' | 'gemini' | 'gemini-cli' | 'claude-code' | 'cursor' | 'vscode' | 'other'
 
 export interface AiClientGuide {
   id: AiClientId
@@ -72,6 +76,23 @@ export const AI_CLIENTS: AiClientGuide[] = [
       'Sign in to Pocketman when asked and press Allow.',
     ],
     action: { label: 'Open ChatGPT settings', href: () => 'https://chatgpt.com/#settings/Connectors' },
+  },
+  {
+    id: 'gemini',
+    name: 'Gemini',
+    steps: [
+      'On a computer, open Gemini (button below) and go to Settings → Connected Apps.',
+      'Under Custom apps, paste the address above and press Next.',
+      'Sign in to Pocketman and press Allow. It then works in the Gemini phone app too.',
+      'For now Google offers custom apps only to personal accounts of people 18+ in the US, in English.',
+    ],
+    action: { label: 'Open Gemini', href: () => 'https://gemini.google.com/' },
+  },
+  {
+    id: 'gemini-cli',
+    name: 'Gemini CLI',
+    steps: ['Run this command in a terminal.', 'In Gemini CLI type /mcp auth pocketman and sign in.'],
+    snippet: geminiCliCommand,
   },
   {
     id: 'claude-code',
