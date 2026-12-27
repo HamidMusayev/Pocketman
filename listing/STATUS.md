@@ -13,7 +13,7 @@ Last updated: 27 Dec 2026. No directory submission has been sent yet.
 
 ## To do, in this order
 
-1. [ ] Merge `chore/listing-package-fixes` into `main` (a merge redeploys the site).
+1. [x] Merge the package fixes into `main`.
 2. [ ] **Demo account** (owner): run the command in `README.md`, step 3, in the backend
        container's terminal in Coolify. Not checked whether the account already exists.
        Never write its password in this repo; it is public.
