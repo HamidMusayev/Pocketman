@@ -1,0 +1,26 @@
+# Publishes server.json to the official MCP Registry (registry.modelcontextprotocol.io).
+# Run it by hand from the Actions tab after changing server.json (raise "version" first).
+# Signs in with GitHub Actions OIDC, which grants the io.github.HamidMusayev/* namespace.
+name: Publish to MCP Registry
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install mcp-publisher
+        run: |
+          curl -sSL "https://github.com/modelcontextprotocol/registry/releases/latest/download/mcp-publisher_linux_amd64.tar.gz" | tar xz mcp-publisher
+      - name: Sign in with GitHub OIDC
+        run: ./mcp-publisher login github-oidc
+      - name: Publish server.json
+        run: ./mcp-publisher publish
+      - name: Show the published entry
+        run: curl -s "https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.HamidMusayev/pocketman"

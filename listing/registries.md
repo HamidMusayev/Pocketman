@@ -16,6 +16,9 @@ curl -L "https://github.com/modelcontextprotocol/registry/releases/latest/downlo
 ./mcp-publisher publish          # run in the repo root, where server.json is
 ```
 
+Or, without installing anything: **Actions → Publish to MCP Registry → Run workflow**
+(`.github/workflows/publish-mcp-registry.yml`, signs in with GitHub Actions OIDC).
+
 Check it: `curl "https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.HamidMusayev/pocketman"`.
 For a new release, raise `version` in `server.json` and publish again.
 
