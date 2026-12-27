@@ -24,7 +24,9 @@ apiClient.interceptors.response.use(
     if (error.response?.status === 401 && !onPublicPage) {
       localStorage.removeItem(TOKEN_STORAGE_KEY)
       localStorage.removeItem(USERNAME_STORAGE_KEY)
-      window.location.href = '/login'
+      // come back to the same page (e.g. an AI app's consent screen) after signing in
+      const next = window.location.pathname + window.location.search
+      window.location.href = '/login?next=' + encodeURIComponent(next)
     }
     return Promise.reject(error)
   },

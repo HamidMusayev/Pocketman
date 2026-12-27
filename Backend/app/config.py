@@ -33,6 +33,21 @@ class Settings(BaseSettings):
     MMBAK_MAX_UPLOAD_BYTES: int = 20 * 1024 * 1024
     MMBAK_MAX_DB_BYTES: int = 100 * 1024 * 1024
 
+    # AI assistants (MCP). The public address of this instance, e.g.
+    # https://pocketman.example.com. Leave empty to work it out from each
+    # request (Host + X-Forwarded-Proto, which nginx passes through).
+    PUBLIC_URL: str = ""
+    # Set to false to turn the /mcp endpoint and OAuth for AI assistants off.
+    MCP_ENABLED: bool = True
+    OAUTH_ACCESS_TOKEN_MINUTES: int = 60
+    OAUTH_REFRESH_TOKEN_DAYS: int = 30
+    OAUTH_CODE_SECONDS: int = 300
+    # Accept https client_id URLs (Client ID Metadata Documents), the way
+    # Claude and ChatGPT identify themselves. Dynamic registration works either way.
+    OAUTH_ALLOW_CLIENT_METADATA_URLS: bool = True
+    OAUTH_REGISTER_IP_MAX: int = 20
+    OAUTH_REGISTER_WINDOW_SECONDS: int = 60 * 60
+
     @property
     def cors_origins_list(self) -> list[str]:
         return [o.strip() for o in self.CORS_ORIGINS.split(",") if o.strip()]

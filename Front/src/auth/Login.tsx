@@ -1,10 +1,11 @@
 import { useState, type FormEvent } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { login } from '../api/auth'
 import { apiErrorMessage } from '../api/client'
 import { useAuthStatus } from '../hooks/useAuthStatus'
 import { AuthLayout } from './AuthLayout'
 import { useAuth } from './AuthContext'
+import { useNextPath } from '../hooks/useNextPath'
 import './auth.css'
 
 export function Login() {
@@ -15,6 +16,8 @@ export function Login() {
   const { setSession } = useAuth()
   const { data: status } = useAuthStatus()
   const navigate = useNavigate()
+  const next = useNextPath()
+  const { search } = useLocation()
 
   async function onSubmit(e: FormEvent) {
     e.preventDefault()
@@ -27,7 +30,7 @@ export function Login() {
     try {
       const res = await login(username.trim().toLowerCase(), password)
       setSession(res.token, res.username)
-      navigate('/overview', { replace: true })
+      navigate(next, { replace: true })
     } catch (err) {
       setError(apiErrorMessage(err, 'Incorrect username or password.'))
     } finally {
@@ -80,7 +83,7 @@ export function Login() {
         </form>
         {status?.registration_enabled && (
           <p className="auth-switch">
-            No account yet? <Link to="/register">Create one</Link>
+            No account yet? <Link to={{ pathname: '/register', search }}>Create one</Link>
           </p>
         )}
     </AuthLayout>

@@ -1,9 +1,11 @@
 import { Navigate, Route, Routes } from 'react-router-dom'
 import { LoginRoute, ProtectedRoute, RegisterRoute, RootRedirect } from './auth/guards'
 import { Login } from './auth/Login'
+import { OAuthConsent } from './auth/OAuthConsent'
 import { Register } from './auth/Register'
 import { Layout } from './components/Layout'
 import { Accounts } from './pages/Accounts'
+import { AiAssistants } from './pages/AiAssistants'
 import { Budget } from './pages/Budget'
 import { Charts } from './pages/Charts'
 import { Overview } from './pages/Overview'
@@ -31,6 +33,10 @@ function App() {
         }
       />
 
+      {/* AI assistants: public how-to page and the OAuth consent screen */}
+      <Route path="/ai" element={<AiAssistants />} />
+      <Route path="/oauth/authorize" element={<OAuthConsent />} />
+
       <Route
         element={
           <ProtectedRoute>
@@ -44,6 +50,7 @@ function App() {
         <Route path="/accounts" element={<Accounts />} />
         <Route path="/report" element={<Report />} />
         <Route path="/settings" element={<SettingsPage />} />
+        <Route path="/settings/ai" element={<Navigate to="/settings#ai" replace />} />
         {/* old addresses from before Budget absorbed these two tabs */}
         <Route path="/categories" element={<Navigate to="/budget" replace />} />
         <Route path="/recurring" element={<Navigate to="/budget" replace />} />

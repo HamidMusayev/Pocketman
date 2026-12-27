@@ -3,6 +3,7 @@ import { apiErrorMessage } from '../api/client'
 import { downloadCsvBlob, exportTransactionsCsv } from '../api/transactions'
 import { MMBAK_MAX_BYTES, previewMmbak } from '../api/imports'
 import type { ImportResult, MmbakPreview, MmbakResult } from '../api/types'
+import { AiAccessSettings } from '../components/AiAccessSettings'
 import { InstallSettingRow } from '../components/InstallSettingRow'
 import { MmbakImportModal } from '../components/MmbakImportModal'
 import { useSettings, useUpdateSettings } from '../hooks/useSettings'
@@ -105,6 +106,13 @@ export function SettingsPage() {
             onChange={(e) => updateSettings.mutate({ show_cents: e.target.checked })}
           />
         </label>
+      </section>
+
+      <h2 className="set-group-title" id="ai">
+        AI assistants
+      </h2>
+      <section className="set-group">
+        <AiAccessSettings />
       </section>
 
       <h2 className="set-group-title">Data</h2>

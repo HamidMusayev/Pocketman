@@ -1,9 +1,10 @@
 import { useState, type FormEvent } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { register } from '../api/auth'
 import { apiErrorMessage } from '../api/client'
 import { AuthLayout } from './AuthLayout'
 import { useAuth } from './AuthContext'
+import { useNextPath } from '../hooks/useNextPath'
 import { PASSWORD_MIN, USERNAME_MIN, passwordError, usernameError } from './validation'
 import './auth.css'
 
@@ -17,6 +18,8 @@ export function Register() {
   const [savedIt, setSavedIt] = useState(false)
   const { setSession } = useAuth()
   const navigate = useNavigate()
+  const next = useNextPath()
+  const { search } = useLocation()
 
   const uErr = usernameError(username)
   const pErr = passwordError(password)
@@ -38,7 +41,7 @@ export function Register() {
     try {
       const res = await register(username, password)
       setSession(res.token, res.username)
-      navigate('/overview', { replace: true })
+      navigate(next, { replace: true })
     } catch (err) {
       setError(apiErrorMessage(err, 'Could not create the account.'))
     } finally {
@@ -135,7 +138,7 @@ export function Register() {
           </button>
         </form>
         <p className="auth-switch">
-          Already have an account? <Link to="/login">Sign in</Link>
+          Already have an account? <Link to={{ pathname: '/login', search }}>Sign in</Link>
         </p>
     </AuthLayout>
   )

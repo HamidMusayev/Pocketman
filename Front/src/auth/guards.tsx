@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 import { Navigate } from 'react-router-dom'
+import { useNextPath } from '../hooks/useNextPath'
 import { useAuthStatus } from '../hooks/useAuthStatus'
 import { useAuth } from './AuthContext'
 
@@ -20,7 +21,8 @@ export function RootRedirect() {
 /** Login page: skipped when already signed in. */
 export function LoginRoute({ children }: { children: ReactNode }) {
   const { isAuthenticated } = useAuth()
-  if (isAuthenticated) return <Navigate to="/overview" replace />
+  const next = useNextPath()
+  if (isAuthenticated) return <Navigate to={next} replace />
   return <>{children}</>
 }
 
@@ -28,7 +30,8 @@ export function LoginRoute({ children }: { children: ReactNode }) {
 export function RegisterRoute({ children }: { children: ReactNode }) {
   const { isAuthenticated } = useAuth()
   const { data, isLoading } = useAuthStatus()
-  if (isAuthenticated) return <Navigate to="/overview" replace />
+  const next = useNextPath()
+  if (isAuthenticated) return <Navigate to={next} replace />
   if (isLoading) return <FullScreenLoading />
   if (data && !data.registration_enabled) return <Navigate to="/login" replace />
   return <>{children}</>

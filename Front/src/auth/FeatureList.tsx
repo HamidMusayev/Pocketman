@@ -21,6 +21,7 @@ const FEATURES: { title: string; text: string }[] = [
   { title: 'Charts & spending calendar', text: 'Category breakdowns, trends over time and a day-by-day calendar of spending.' },
   { title: 'Monthly report', text: 'A clean summary of the month that you can print or save as PDF.' },
   { title: 'Import & export', text: 'Bring in a Money Manager (.mmbak) backup or a CSV file, and export your transactions to CSV.' },
+  { title: 'Ask your AI assistant', text: 'Connect Claude, ChatGPT, Cursor or any MCP app: add expenses and check your budget from a chat. You choose view-only or full access.' },
   { title: 'Install as an app', text: 'Add Pocketman to your home screen or desktop and open it like a native app.' },
   { title: 'Light & dark theme', text: 'Pick the look you like, or follow your device.' },
 ]

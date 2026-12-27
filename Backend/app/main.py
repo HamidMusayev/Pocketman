@@ -1,9 +1,15 @@
+from collections.abc import AsyncIterator
+from contextlib import asynccontextmanager
+
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
+from app.assistant import oauth as assistant_oauth
+from app.assistant import transport as mcp_transport
 from app.config import settings
 from app.routers import (
     accounts,
+    ai_access,
     auth,
     categories,
     goals,
@@ -16,7 +22,14 @@ from app.routers import (
     transactions,
 )
 
-app = FastAPI(title="Pocketman API", version="1.0.0")
+
+@asynccontextmanager
+async def lifespan(_: FastAPI) -> AsyncIterator[None]:
+    async with mcp_transport.endpoint.running():
+        yield
+
+
+app = FastAPI(title="Pocketman API", version="1.0.0", lifespan=lifespan)
 
 app.add_middleware(
     CORSMiddleware,
@@ -38,6 +51,10 @@ app.include_router(tags.router)
 app.include_router(goals.router)
 app.include_router(imports.router)
 app.include_router(planned.router)
+app.include_router(ai_access.router)
+# AI assistants: OAuth metadata/endpoints and the /mcp endpoint
+app.include_router(assistant_oauth.router)
+mcp_transport.install(app)
 
 
 @app.get("/api/health")
