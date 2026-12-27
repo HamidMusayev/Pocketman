@@ -7,7 +7,7 @@ import json
 import secrets
 import socket
 from datetime import timedelta
-from urllib.parse import urlsplit
+from urllib.parse import urlsplit, urlunsplit
 
 import httpx
 from sqlalchemy.orm import Session
@@ -168,25 +168,44 @@ def _check_metadata_url(url: str) -> None:
         raise ClientError("client_id URL is too long")
 
 
-def _assert_public_host(host: str, port: int) -> None:
-    """Don't let a client_id make this server fetch something on its own network."""
+def _public_address(host: str, port: int) -> str:
+    """Resolve `host` once and return an address to connect to, if every
+    address it has is public. Don't let a client_id make this server fetch
+    something on its own network."""
     try:
         infos = socket.getaddrinfo(host, port, type=socket.SOCK_STREAM)
     except OSError as exc:
         raise ClientError("client_id host can't be resolved") from exc
-    for info in infos:
-        addr = ipaddress.ip_address(info[4][0])
+    addrs = [ipaddress.ip_address(info[4][0]) for info in infos]
+    if not addrs:
+        raise ClientError("client_id host can't be resolved")
+    for addr in addrs:
         if not addr.is_global:
             raise ClientError("client_id host is not a public address")
+    return str(addrs[0])
+
+
+def _assert_public_host(host: str, port: int) -> None:
+    _public_address(host, port)
 
 
 def fetch_metadata_document(url: str) -> dict:
-    """Download and check a client ID metadata document. Patched in tests."""
+    """Download and check a client ID metadata document. Patched in tests.
+
+    The connection goes to the address that was checked, not to a second DNS
+    lookup, so a name that answers with a public address first and a private
+    one a moment later (DNS rebinding) can't reach the internal network. TLS
+    is still verified against the real host name (SNI)."""
     parts = urlsplit(url)
-    _assert_public_host(parts.hostname or "", parts.port or 443)
+    host = parts.hostname or ""
+    port = parts.port or 443
+    addr = _public_address(host, port)
+    ip_host = f"[{addr}]" if ":" in addr else addr
+    pinned = urlunsplit(("https", f"{ip_host}:{port}", parts.path, parts.query, ""))
+    headers = {"Accept": "application/json", "Host": parts.netloc}
     try:
-        with httpx.Client(timeout=METADATA_TIMEOUT_SECONDS, follow_redirects=False) as http:
-            with http.stream("GET", url, headers={"Accept": "application/json"}) as resp:
+        with httpx.Client(timeout=METADATA_TIMEOUT_SECONDS, follow_redirects=False, trust_env=False) as http:
+            with http.stream("GET", pinned, headers=headers, extensions={"sni_hostname": host}) as resp:
                 if resp.status_code != 200:
                     raise ClientError("client metadata document could not be fetched")
                 body = b""

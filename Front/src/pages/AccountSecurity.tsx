@@ -71,7 +71,7 @@ export function AccountSecurity() {
       setCurrentPassword('')
       setNewPassword('')
       setConfirm('')
-      setPwStatus({ kind: 'success', text: 'Password changed. Other devices have been signed out.' })
+      setPwStatus({ kind: 'success', text: 'Password changed. Other devices and AI assistant tokens have been signed out.' })
     } catch (er) {
       setPwStatus({ kind: 'error', text: apiErrorMessage(er, 'Could not change password.') })
     } finally {
@@ -84,7 +84,7 @@ export function AccountSecurity() {
     try {
       const res = await logoutAll()
       setSession(res.token, res.username)
-      setAllStatus({ kind: 'success', text: 'All other devices have been signed out.' })
+      setAllStatus({ kind: 'success', text: 'All other devices and AI assistant tokens have been signed out.' })
     } catch (er) {
       setAllStatus({ kind: 'error', text: apiErrorMessage(er, 'Could not sign out other devices.') })
     }
@@ -157,7 +157,7 @@ export function AccountSecurity() {
         <button className="set-row set-row-btn" onClick={() => toggle('password')} aria-expanded={open === 'password'}>
           <span>
             <span className="set-row-label">Change password</span>
-            <span className="set-row-hint">Signs out your other devices</span>
+            <span className="set-row-hint">Signs out your other devices and AI assistants</span>
           </span>
           <Chevron open={open === 'password'} />
         </button>

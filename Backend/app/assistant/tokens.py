@@ -214,3 +214,14 @@ def revoke_client_for_user(db: Session, user_id: int, client_id: str) -> int:
         )
         .update({ApiToken.revoked_at: utcnow()}, synchronize_session=False)
     )
+
+
+def revoke_personal_tokens(db: Session, user_id: int) -> int:
+    """End every personal token of a user. Used when the password changes or
+    the user signs out everywhere, so a token made with a stolen session
+    doesn't outlive the clean-up. The caller commits."""
+    return (
+        db.query(ApiToken)
+        .filter(ApiToken.user_id == user_id, ApiToken.kind == "personal", ApiToken.revoked_at.is_(None))
+        .update({ApiToken.revoked_at: utcnow()}, synchronize_session=False)
+    )

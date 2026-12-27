@@ -59,6 +59,12 @@ function ConsentCard({ params }: { params: AuthorizeParams }) {
       {data && (
         <>
           <p className="consent-app">{data.client_name} wants to use your Pocketman</p>
+          {!data.verified_domain && (
+            <p className="ai-note" data-testid="unverified-app">
+              The app chose this name itself, so Pocketman can't confirm who made it. Check the
+              return address below.
+            </p>
+          )}
           <ul className="consent-facts">
             <li>
               Signed in as <strong>{data.username}</strong>

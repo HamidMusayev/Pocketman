@@ -3,6 +3,7 @@ from sqlalchemy import delete, select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
+from app.assistant.tokens import revoke_personal_tokens
 from app.config import settings
 from app.database import Base, get_db
 from app.models.settings import Settings as SettingsModel
@@ -95,7 +96,7 @@ def me(user: User = Depends(get_current_user)) -> MeResponse:
     return MeResponse(id=user.id, username=user.username)
 
 
-def _check_current_password(user: User, password: str) -> None:
+def check_current_password(user: User, password: str) -> None:
     key = f"reauth:user:{user.id}"
     limiter.check(key, settings.LOGIN_MAX_FAILURES, settings.LOGIN_WINDOW_SECONDS)
     if not verify_password(password, user.password_hash):
@@ -110,10 +111,12 @@ def change_password(
     user: User = Depends(get_current_user),
     db: Session = Depends(get_db),
 ) -> TokenResponse:
-    _check_current_password(user, body.current_password)
+    check_current_password(user, body.current_password)
     user.password_hash = hash_password(body.new_password)
-    # invalidates every token issued before this change (other devices, a leaked token)
+    # invalidates every token issued before this change (other devices, a leaked
+    # token, AI assistant connections) and every personal token for AI assistants
     user.token_version += 1
+    revoke_personal_tokens(db, user.id)
     db.commit()
     db.refresh(user)
     return _token_response(user)
@@ -125,7 +128,7 @@ def change_username(
     user: User = Depends(get_current_user),
     db: Session = Depends(get_db),
 ) -> TokenResponse:
-    _check_current_password(user, body.password)
+    check_current_password(user, body.password)
     if body.new_username != user.username:
         taken = db.query(User).filter(User.username == body.new_username, User.id != user.id).first()
         if taken:
@@ -142,8 +145,10 @@ def change_username(
 
 @router.post("/logout-all", response_model=TokenResponse)
 def logout_all(user: User = Depends(get_current_user), db: Session = Depends(get_db)) -> TokenResponse:
-    """Revoke every existing token for this user; returns a fresh one for this device."""
+    """Revoke every existing token for this user, AI assistant tokens included;
+    returns a fresh one for this device."""
     user.token_version += 1
+    revoke_personal_tokens(db, user.id)
     db.commit()
     db.refresh(user)
     return _token_response(user)
@@ -160,7 +165,7 @@ def delete_account(
     Covers all financial data, settings, personal tokens and OAuth grants for AI
     assistants. Asks for the password again so a stolen session can't do it.
     """
-    _check_current_password(user, body.password)
+    check_current_password(user, body.password)
     uid = user.id
     tables = Base.metadata.tables
     # tags on this user's transactions (the link table has no user_id of its own)

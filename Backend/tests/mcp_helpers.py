@@ -53,7 +53,9 @@ def call_tool(client: TestClient, token: str, name: str, arguments: dict | None 
     return result.get("isError", False), payload
 
 
-def personal_token(client: TestClient, user_headers: dict, write: bool = True, name: str = "cli") -> str:
-    resp = client.post("/api/ai-access/tokens", json={"name": name, "write": write}, headers=user_headers)
+def personal_token(
+    client: TestClient, user_headers: dict, write: bool = True, name: str = "cli", password: str = "testpass123"
+) -> str:
+    resp = client.post("/api/ai-access/tokens", json={"name": name, "write": write, "password": password}, headers=user_headers)
     assert resp.status_code == 201, resp.text
     return resp.json()["token"]
