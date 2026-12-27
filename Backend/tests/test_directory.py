@@ -82,7 +82,7 @@ def test_delete_account_removes_everything_and_only_that_user(client, register, 
     bob = register("bob_0001")
     _add_some_data(client, alice["headers"])
     _add_some_data(client, bob["headers"])
-    pat = client.post("/api/ai-access/tokens", headers=alice["headers"], json={"name": "cli"})
+    pat = client.post("/api/ai-access/tokens", headers=alice["headers"], json={"name": "cli", "password": TEST_PASSWORD})
     assert pat.status_code in (200, 201), pat.text
 
     resp = client.post("/api/auth/delete-account", headers=alice["headers"], json={"password": TEST_PASSWORD})

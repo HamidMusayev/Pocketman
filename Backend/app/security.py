@@ -7,7 +7,7 @@ from functools import lru_cache
 import bcrypt
 from fastapi import Depends, HTTPException, status
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
-from jose import JWTError, jwt
+import jwt
 from sqlalchemy.orm import Session
 
 from app.config import INSECURE_SECRET_KEYS, settings
@@ -107,8 +107,13 @@ def _unauthorized(detail: str) -> HTTPException:
 def decode_access_token(token: str) -> dict:
     try:
         # algorithms is pinned, so "alg: none" or algorithm-confusion tokens are rejected
-        payload = jwt.decode(token, jwt_secret(), algorithms=[settings.JWT_ALGORITHM])
-    except JWTError as exc:
+        payload = jwt.decode(
+            token,
+            jwt_secret(),
+            algorithms=[settings.JWT_ALGORITHM],
+            options={"require": ["exp", "sub", "typ"]},
+        )
+    except jwt.PyJWTError as exc:
         raise _unauthorized("Invalid or expired token") from exc
     if payload.get("typ") != "access":
         raise _unauthorized("Invalid or expired token")

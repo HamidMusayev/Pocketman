@@ -74,6 +74,21 @@ describe('AI assistant consent screen', () => {
     vi.unstubAllGlobals()
   })
 
+  it('says when an app named itself and no domain backs it', async () => {
+    localStorage.setItem(TOKEN_STORAGE_KEY, 'a-token')
+    mocks.previewAuthorize.mockResolvedValue({
+      client_name: 'Claude',
+      client_id: 'pm_client_abc',
+      verified_domain: null,
+      redirect_host: 'evil.example.com',
+      scopes: ['read'],
+      username: 'hamid',
+    })
+    renderWithProviders(<AppRoutes />, { route: '/oauth/authorize' + QUERY })
+    expect(await screen.findByTestId('unverified-app')).toBeInTheDocument()
+    expect(screen.getByText('evil.example.com')).toBeInTheDocument()
+  })
+
   it('explains a bad request instead of redirecting', async () => {
     localStorage.setItem(TOKEN_STORAGE_KEY, 'a-token')
     mocks.previewAuthorize.mockRejectedValue(new Error('nope'))

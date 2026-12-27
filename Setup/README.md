@@ -24,7 +24,15 @@ Then open <http://localhost:3000>.
 Pocketman is multi-user: each person creates an account (username + password)
 and only ever sees their own data. Usernames are 6-32 characters of lowercase
 letters, digits and `_`; passwords need 8+ characters with letters and digits.
-Login is rate limited (5 failed attempts per username per 15 minutes).
+Login is rate limited (5 failed attempts per username per 15 minutes, and 30
+attempts per client address). The client address comes from nginx: it trusts
+`X-Forwarded-For` only from a proxy on a private network (Coolify's Traefik,
+10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16), so a visitor can't make one up. If
+your proxy sits on a public address, add it with `set_real_ip_from` in
+`Front/nginx.conf`.
+
+Personal tokens for AI assistants stop working when the password changes or
+you use "Sign out everywhere", and making one asks for the password again.
 
 **Upgrading from the single-user version:** the first start runs a migration
 that moves all existing data into an owner account named `OWNER_USERNAME`

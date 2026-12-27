@@ -130,7 +130,7 @@ def test_protected_route_rejects_invalid_token(client):
 
 
 def test_token_signed_with_other_key_rejected(client, register):
-    from jose import jwt
+    import jwt
 
     register("alice_01")
     forged = jwt.encode({"sub": "1", "ver": 0, "typ": "access"}, "some-other-key", algorithm="HS256")

@@ -21,6 +21,7 @@ from app.config import settings
 from app.database import get_db
 from app.models.ai_access import ApiToken
 from app.models.user import User
+from app.routers.auth import check_current_password
 from app.security import get_current_user
 
 router = APIRouter(prefix="/api/ai-access", tags=["ai-access"])
@@ -30,6 +31,8 @@ MAX_PERSONAL_TOKENS = 20
 
 class TokenCreate(BaseModel):
     name: str = Field(min_length=1, max_length=100)
+    # asked again so a stolen session can't mint a long-lived token for itself
+    password: str = Field(min_length=1, max_length=200)
     write: bool = False
     expires_in_days: int | None = Field(default=90, ge=1, le=3650)
 
@@ -133,6 +136,7 @@ def create_token(
     """A personal token, shown once, for MCP clients that take a static
     `Authorization: Bearer` header."""
     _require_enabled()
+    check_current_password(user, body.password)
     live = [
         r for r in db.query(ApiToken).filter(ApiToken.user_id == user.id, ApiToken.kind == "personal").all()
         if is_live(r, user)

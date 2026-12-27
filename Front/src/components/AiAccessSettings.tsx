@@ -24,6 +24,7 @@ export function AiAccessSettings() {
 
   const [name, setName] = useState('')
   const [write, setWrite] = useState(false)
+  const [password, setPassword] = useState('')
   const [newToken, setNewToken] = useState<string | null>(null)
   const [formError, setFormError] = useState<string | null>(null)
   const { hash } = useLocation()
@@ -47,10 +48,15 @@ export function AiAccessSettings() {
       setFormError('Give the token a name, e.g. "Cursor on my laptop".')
       return
     }
+    if (!password) {
+      setFormError('Enter your password to create a token.')
+      return
+    }
     try {
-      const res = await createToken.mutateAsync({ name: name.trim(), write, expires_in_days: 90 })
+      const res = await createToken.mutateAsync({ name: name.trim(), password, write, expires_in_days: 90 })
       setNewToken(res.token)
       setName('')
+      setPassword('')
     } catch (err) {
       setFormError(apiErrorMessage(err))
     }
@@ -92,7 +98,8 @@ export function AiAccessSettings() {
         <h3 className="ai-subtitle">Personal tokens</h3>
         <p className="ai-note">
           Most apps sign in on their own. For one that asks for a token or an API key, create one
-          here and paste it into the app. It is shown once and works for 90 days.
+          here and paste it into the app. It is shown once and works for 90 days, or until you
+          change your password or sign out everywhere.
         </p>
         {data.tokens.length > 0 && (
           <ul className="ai-list" style={{ marginBottom: 10 }}>
@@ -126,6 +133,15 @@ export function AiAccessSettings() {
             maxLength={100}
             value={name}
             onChange={(e) => setName(e.target.value)}
+          />
+          <input
+            type="password"
+            className="settings-input"
+            placeholder="Your password"
+            aria-label="Your password"
+            autoComplete="current-password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
           />
           <label>
             <input type="checkbox" checked={write} onChange={(e) => setWrite(e.target.checked)} /> Allow changes

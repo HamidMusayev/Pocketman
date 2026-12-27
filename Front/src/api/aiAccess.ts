@@ -27,6 +27,8 @@ export interface AiAccess {
 
 export interface AiTokenCreate {
   name: string
+  /** the account password, asked again before a long-lived token is made */
+  password: string
   write: boolean
   expires_in_days: number | null
 }

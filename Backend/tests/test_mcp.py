@@ -201,11 +201,11 @@ def test_revoked_and_expired_tokens_stop_working(client, register, db_path):
     assert rpc(client, token2, "tools/list").status_code == 401
 
 
-def test_personal_tokens_survive_sign_out_everywhere(client, register):
+def test_sign_out_everywhere_ends_personal_tokens(client, register):
     user = register()
     token = personal_token(client, user["headers"])
     client.post("/api/auth/logout-all", headers=user["headers"])
-    assert rpc(client, token, "tools/list").status_code == 200
+    assert rpc(client, token, "tools/list").status_code == 401
 
 
 def test_mcp_can_be_turned_off(client, register, monkeypatch):
