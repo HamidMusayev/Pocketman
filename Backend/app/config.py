@@ -48,6 +48,15 @@ class Settings(BaseSettings):
     OAUTH_REGISTER_IP_MAX: int = 20
     OAUTH_REGISTER_WINDOW_SECONDS: int = 60 * 60
 
+    # App directories. OPENAI_APPS_CHALLENGE is the token the OpenAI dashboard
+    # shows when it verifies this domain; it is served as plain text at
+    # /.well-known/openai-apps-challenge (404 while empty).
+    OPENAI_APPS_CHALLENGE: str = ""
+    # Shown on /privacy, /terms and in directory listings. CONTACT_EMAIL is
+    # optional; without it people are pointed to SUPPORT_URL.
+    CONTACT_EMAIL: str = ""
+    SUPPORT_URL: str = "https://github.com/HamidMusayev/Pocketman/issues"
+
     @property
     def cors_origins_list(self) -> list[str]:
         return [o.strip() for o in self.CORS_ORIGINS.split(",") if o.strip()]

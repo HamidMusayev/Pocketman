@@ -47,6 +47,9 @@ export function AiAssistants() {
           </>
         )}
       </p>
+      <p className="ai-note">
+        <Link to="/privacy">Privacy policy</Link> · <Link to="/terms">Terms of use</Link>
+      </p>
     </div>
   )
 }

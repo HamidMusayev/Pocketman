@@ -15,6 +15,7 @@ from app.routers import (
     goals,
     imports,
     planned,
+    public,
     recurring,
     settings as settings_router,
     stats,
@@ -52,6 +53,7 @@ app.include_router(goals.router)
 app.include_router(imports.router)
 app.include_router(planned.router)
 app.include_router(ai_access.router)
+app.include_router(public.router)
 # AI assistants: OAuth metadata/endpoints and the /mcp endpoint
 app.include_router(assistant_oauth.router)
 mcp_transport.install(app)

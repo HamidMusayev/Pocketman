@@ -8,6 +8,7 @@ import { Accounts } from './pages/Accounts'
 import { AiAssistants } from './pages/AiAssistants'
 import { Budget } from './pages/Budget'
 import { Charts } from './pages/Charts'
+import { PrivacyPolicy, TermsOfUse } from './pages/Legal'
 import { Overview } from './pages/Overview'
 import { Report } from './pages/Report'
 import { SettingsPage } from './pages/Settings'
@@ -35,6 +36,8 @@ function App() {
 
       {/* AI assistants: public how-to page and the OAuth consent screen */}
       <Route path="/ai" element={<AiAssistants />} />
+      <Route path="/privacy" element={<PrivacyPolicy />} />
+      <Route path="/terms" element={<TermsOfUse />} />
       <Route path="/oauth/authorize" element={<OAuthConsent />} />
 
       <Route

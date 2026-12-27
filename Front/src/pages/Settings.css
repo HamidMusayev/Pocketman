@@ -330,3 +330,11 @@ label.set-row {
   font: 400 13px var(--sans);
   color: var(--body);
 }
+
+.set-row-label-danger {
+  color: var(--down);
+}
+.settings-submit-danger {
+  background: var(--down);
+  color: #fff;
+}

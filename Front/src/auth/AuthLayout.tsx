@@ -92,6 +92,9 @@ export function AuthLayout({ children }: { children: ReactNode }) {
               </li>
             ))}
           </ul>
+          <p className="auth-legal">
+            <Link to="/privacy">Privacy</Link> · <Link to="/terms">Terms</Link>
+          </p>
         </section>
 
         <div className="auth-card">{children}</div>

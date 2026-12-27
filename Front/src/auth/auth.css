@@ -621,3 +621,13 @@
     padding: 16px 16px 6px;
   }
 }
+
+.auth-legal {
+  margin: 18px 0 0;
+  font: 400 12px var(--sans);
+  color: var(--body);
+  opacity: 0.8;
+}
+.auth-legal a {
+  color: inherit;
+}
